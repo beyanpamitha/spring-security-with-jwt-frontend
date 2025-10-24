@@ -26,6 +26,13 @@ const SignupForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    const form = e.currentTarget as HTMLFormElement;
+    // ensure native validation runs and shows messages
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
     try {
       await apiClient.post("/user/register-new-user", {
         userName,
@@ -116,40 +123,48 @@ const SignupForm = () => {
             <HStack w="100%">
               <Field.Root ml="40px">First name:</Field.Root>
               <Input
+                name="firstName"
                 placeholder="Enter your First name"
                 type="text"
                 width="1000px"
                 value={userFirstName}
+                required
                 onChange={(e) => setUserFirstName(e.target.value)}
               />
             </HStack>
             <HStack w="100%">
               <Field.Root ml="40px">Last name:</Field.Root>
               <Input
+                name="lastName"
                 placeholder="Enter your Last name"
                 type="text"
                 width="1000px"
                 value={userLastName}
+                required
                 onChange={(e) => setUserLastName(e.target.value)}
               />
             </HStack>
             <HStack w="100%">
               <Field.Root ml="40px">Email:</Field.Root>
               <Input
+                name="email"
                 placeholder="Enter your Email"
                 type="text"
                 width="1000px"
                 value={userName}
+                required
                 onChange={(e) => setUserName(e.target.value)}
               />
             </HStack>
             <HStack w="100%">
               <Field.Root ml="40px">Password:</Field.Root>
               <Input
+                name="password"
                 placeholder="Enter your Password"
                 type="password"
                 width="1000px"
                 value={userPassword}
+                required
                 onChange={(e) => setUserPassword(e.target.value)}
               />
             </HStack>
